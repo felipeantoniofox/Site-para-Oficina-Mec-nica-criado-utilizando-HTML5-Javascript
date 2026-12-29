@@ -1,5 +1,5 @@
-/* Importando fonte Roboto para uso opcional */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
+/* Importando fonte Kulim Park */
+@import url('https://fonts.googleapis.com/css2?family=Kulim+Park:wght@300;400;600;700&display=swap');
 
 /* Reset básico e definição de fonte principal */
 * {
@@ -147,6 +147,18 @@ button:hover {
   border-radius: 4px;
   display: none;
   margin-top: 10px;
+}
+
+/* Link para voltar ao login */
+.card p {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.card a {
+  color: #5aa2ff;
+  font-weight: bold;
+  text-decoration: none;
 }
 
 /* Responsividade para telas menores */

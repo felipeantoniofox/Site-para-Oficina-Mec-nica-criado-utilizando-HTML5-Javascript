@@ -7,6 +7,11 @@
 
   <title>Cadastro de Funcionários</title>
 
+  <!-- Sem sessão, volta para o login antes de exibir a página -->
+  <script>
+    if (!localStorage.getItem('token')) location.replace('signin.html');
+  </script>
+
   <!-- Estilos do sistema -->
   <link rel="stylesheet" href="../assets/css/crud.css" />
 
@@ -19,9 +24,12 @@
     <!-- Cabeçalho com botão de inclusão -->
     <header class="header">
       <h1>Cadastro de Funcionários</h1>
-      <button id="new" onclick="openModal()" aria-label="Adicionar novo funcionário">
-        Incluir
-      </button>
+      <div class="header-actions">
+        <button id="new" onclick="openModal()" aria-label="Adicionar novo funcionário">
+          Incluir
+        </button>
+        <button id="logout" onclick="sair()">Sair</button>
+      </div>
     </header>
 
     <!-- Tabela de funcionários -->
@@ -42,27 +50,27 @@
       </table>
     </section>
 
-    <!-- Modal de cadastro/edição -->
-    <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal">
-        <form id="formFuncionario">
-          <h2 id="modalTitle">Informações do Funcionário</h2>
-
-          <label for="m-nome">Nome</label>
-          <input id="m-nome" name="nome" type="text" required />
-
-          <label for="m-funcao">Função</label>
-          <input id="m-funcao" name="funcao" type="text" required />
-
-          <label for="m-salario">Salário</label>
-          <input id="m-salario" name="salario" type="number" required />
-
-          <button type="submit" id="btnSalvar">Salvar</button>
-        </form>
-      </div>
-    </div>
-
   </main>
+
+  <!-- Fica fora do <main>: o backdrop-filter do contêiner deslocaria a janela -->
+  <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <form id="formFuncionario">
+        <h2 id="modalTitle">Informações do Funcionário</h2>
+
+        <label for="m-nome">Nome</label>
+        <input id="m-nome" name="nome" type="text" required />
+
+        <label for="m-funcao">Função</label>
+        <input id="m-funcao" name="funcao" type="text" required />
+
+        <label for="m-salario">Salário</label>
+        <input id="m-salario" name="salario" type="number" min="0" step="0.01" required />
+
+        <button type="submit" id="btnSalvar">Salvar</button>
+      </form>
+    </div>
+  </div>
 
   <!-- Script com a lógica do CRUD -->
   <script src="../assets/js/crud.js"></script>

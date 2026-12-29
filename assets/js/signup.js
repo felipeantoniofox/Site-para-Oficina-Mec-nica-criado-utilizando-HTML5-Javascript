@@ -34,7 +34,7 @@ let validConfirmSenha = false;
 // Validações em tempo real
 // ===================
 
-nome.addEventListener('keyup', () => {
+nome.addEventListener('input', () => {
   if (nome.value.length < 3) {
     atualizarEstadoCampo(labelNome, nome, 'red', 'Nome *Insira no mínimo 3 caracteres');
     validNome = false;
@@ -44,7 +44,7 @@ nome.addEventListener('keyup', () => {
   }
 });
 
-usuario.addEventListener('keyup', () => {
+usuario.addEventListener('input', () => {
   if (usuario.value.length < 5) {
     atualizarEstadoCampo(labelUsuario, usuario, 'red', 'Usuário *Insira no mínimo 5 caracteres');
     validUsuario = false;
@@ -54,7 +54,7 @@ usuario.addEventListener('keyup', () => {
   }
 });
 
-senha.addEventListener('keyup', () => {
+senha.addEventListener('input', () => {
   if (senha.value.length < 6) {
     atualizarEstadoCampo(labelSenha, senha, 'red', 'Senha *Insira no mínimo 6 caracteres');
     validSenha = false;
@@ -64,7 +64,7 @@ senha.addEventListener('keyup', () => {
   }
 });
 
-confirmSenha.addEventListener('keyup', () => {
+function validarConfirmacao() {
   if (confirmSenha.value !== senha.value || confirmSenha.value === '') {
     atualizarEstadoCampo(labelConfirmSenha, confirmSenha, 'red', 'Confirmar Senha *As senhas não conferem');
     validConfirmSenha = false;
@@ -72,6 +72,13 @@ confirmSenha.addEventListener('keyup', () => {
     atualizarEstadoCampo(labelConfirmSenha, confirmSenha, 'green', 'Confirmar Senha');
     validConfirmSenha = true;
   }
+}
+
+confirmSenha.addEventListener('input', validarConfirmacao);
+
+// Se a senha mudar depois, a confirmação é conferida de novo
+senha.addEventListener('input', () => {
+  if (confirmSenha.value !== '') validarConfirmacao();
 });
 
 // ===================
@@ -90,6 +97,17 @@ function cadastrar() {
   if (validNome && validUsuario && validSenha && validConfirmSenha) {
     // Obtém lista de usuários existentes ou inicia um novo array
     const listaUser = JSON.parse(localStorage.getItem('listaUser') || '[]');
+
+    // Impede dois cadastros com o mesmo nome de usuário
+    if (listaUser.some(item => item.userCad === usuario.value)) {
+      msgError.style.display = 'block';
+      msgError.innerHTML = '<strong>Este usuário já está cadastrado</strong>';
+      msgSuccess.style.display = 'none';
+      return;
+    }
+
+    // Evita um segundo clique enquanto redireciona
+    document.querySelector('button').disabled = true;
 
     // Adiciona novo usuário
     listaUser.push({
@@ -139,3 +157,10 @@ function alternarVisibilidadeSenha(input, btn) {
   btn.classList.toggle('fa-eye');
   btn.classList.toggle('fa-eye-slash');
 }
+
+// Permite cadastrar com a tecla Enter
+document.querySelectorAll('input').forEach(input => {
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !document.querySelector('button').disabled) cadastrar();
+  });
+});

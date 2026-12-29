@@ -26,34 +26,18 @@ function entrar() {
   // Busca a lista de usuários armazenada
   const listaUsuarios = JSON.parse(localStorage.getItem('listaUser')) || [];
 
-  // Inicializa o objeto do usuário autenticado
-  let usuarioValido = {
-    nome: '',
-    user: '',
-    senha: ''
-  };
-
-  // Valida credenciais comparando com a lista
-  listaUsuarios.forEach(user => {
-    if (usuarioInput.value === user.userCad && senhaInput.value === user.senhaCad) {
-      usuarioValido = {
-        nome: user.nomeCad,
-        user: user.userCad,
-        senha: user.senhaCad
-      };
-    }
-  });
+  // Procura um cadastro com o mesmo usuário e a mesma senha
+  const cadastro = listaUsuarios.find(
+    user => usuarioInput.value === user.userCad && senhaInput.value === user.senhaCad
+  );
 
   // Se credenciais forem válidas
-  if (
-    usuarioInput.value === usuarioValido.user &&
-    senhaInput.value === usuarioValido.senha
-  ) {
-    // Gera um token de sessão e salva usuário logado
-    const token = Math.random().toString(16).substr(2) + Math.random().toString(16).substr(2);
+  if (cadastro) {
+    // Gera um token de sessão e salva o usuário logado (sem a senha)
+    const token = Math.random().toString(16).slice(2) + Math.random().toString(16).slice(2);
 
     localStorage.setItem('token', token);
-    localStorage.setItem('userLogado', JSON.stringify(usuarioValido));
+    localStorage.setItem('userLogado', JSON.stringify({ nome: cadastro.nomeCad, user: cadastro.userCad }));
 
     // Redireciona para a página de destino após login
     window.location.href = 'funcionarios.html';
@@ -70,3 +54,10 @@ function entrar() {
     usuarioInput.focus();
   }
 }
+
+// Permite entrar com a tecla Enter
+document.querySelectorAll('input').forEach(input => {
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') entrar();
+  });
+});

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home</title>
+  <title>Início | Oficina</title>
 
   <!-- Estilos básicos embutidos para manter leve e responsivo -->
   <style>
@@ -20,7 +20,16 @@
       background: #f5f5f5;
     }
 
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
     h1 {
+      width: 100%;
       font-size: 24px;
       color: #333;
       margin-bottom: 20px;
@@ -60,7 +69,8 @@
   <main>
     <h1 id="logado">Olá, usuário</h1>
 
-    <!-- Botão para encerrar sessão -->
+    <!-- Acesso ao CRUD e encerramento da sessão -->
+    <button onclick="location.href='./pages/funcionarios.html'">Funcionários</button>
     <button onclick="sair()">Sair</button>
   </main>
 

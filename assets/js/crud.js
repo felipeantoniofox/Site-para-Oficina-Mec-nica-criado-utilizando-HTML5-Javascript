@@ -43,6 +43,8 @@ function editItem(index) {
 
 // === Exclui funcionário da lista e atualiza o armazenamento ===
 function deleteItem(index) {
+  if (!confirm(`Excluir ${funcionarios[index].nome}?`)) return;
+
   funcionarios.splice(index, 1);
   salvarDados();
   carregarFuncionarios();
@@ -52,10 +54,11 @@ function deleteItem(index) {
 function insertItem(funcionario, index) {
   const tr = document.createElement('tr');
 
+  // Os dados são inseridos com textContent para não serem interpretados como HTML
   tr.innerHTML = `
-    <td>${funcionario.nome}</td>
-    <td>${funcionario.funcao}</td>
-    <td>R$ ${parseFloat(funcionario.salario).toFixed(2)}</td>
+    <td></td>
+    <td></td>
+    <td></td>
     <td class="acao">
       <button onclick="editItem(${index})" title="Editar"><i class='bx bx-edit'></i></button>
     </td>
@@ -63,6 +66,10 @@ function insertItem(funcionario, index) {
       <button onclick="deleteItem(${index})" title="Excluir"><i class='bx bx-trash'></i></button>
     </td>
   `;
+
+  tr.cells[0].textContent = funcionario.nome;
+  tr.cells[1].textContent = funcionario.funcao;
+  tr.cells[2].textContent = Number(funcionario.salario).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
   tbody.appendChild(tr);
 }
@@ -96,6 +103,13 @@ btnSalvar.onclick = event => {
   modal.classList.remove('active');
   idEdicao = undefined;
 };
+
+// === Encerra a sessão e volta para o login ===
+function sair() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('userLogado');
+  location.href = 'signin.html';
+}
 
 // === Carrega os funcionários do localStorage ===
 function carregarFuncionarios() {
