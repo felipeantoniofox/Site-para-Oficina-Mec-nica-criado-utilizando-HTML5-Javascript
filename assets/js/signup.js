@@ -107,7 +107,7 @@ function cadastrar() {
     msgError.style.display = 'none';
 
     setTimeout(() => {
-      window.location.href = '../html/signin.html';
+      window.location.href = 'signin.html';
     }, 3000);
   } else {
     // Exibe erro se os campos não forem válidos

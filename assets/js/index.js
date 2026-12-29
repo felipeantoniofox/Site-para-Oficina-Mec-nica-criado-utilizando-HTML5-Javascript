@@ -1,7 +1,7 @@
 // Verifica se o usuário está autenticado por meio do token armazenado no localStorage
 if (!localStorage.getItem("token")) {
   alert("Você precisa estar logado para acessar essa página");
-  window.location.href = "./assets/html/signin.html"; // Redireciona para login
+  window.location.href = "./pages/signin.html"; // Redireciona para login
 }
 
 // Recupera os dados do usuário logado do localStorage
@@ -25,5 +25,5 @@ if (userLogado && userLogado.nome && logado) {
 function sair() {
   localStorage.removeItem("token");
   localStorage.removeItem("userLogado");
-  window.location.href = "./assets/html/signin.html";
+  window.location.href = "./pages/signin.html";
 }

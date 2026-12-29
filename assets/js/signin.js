@@ -56,7 +56,7 @@ function entrar() {
     localStorage.setItem('userLogado', JSON.stringify(usuarioValido));
 
     // Redireciona para a página de destino após login
-    window.location.href = 'CRUD/index2.html';
+    window.location.href = 'funcionarios.html';
   } else {
     // Exibe mensagem de erro e destaca os campos
     userLabel.style.color = 'red';
